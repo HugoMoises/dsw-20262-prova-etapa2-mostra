@@ -16,6 +16,11 @@
         dentro de <div class="detalhe-banner">, SOMENTE se o projeto tiver banner.
         A imagem deve usar a classe "banner".
     -->
+    {% if projeto.banner %}
+        <div class="detalhe-banner">
+            <img src="{{projeto.banner.url}}" alt="{{projeto.titulo}}" class="banner">
+        </div>
+    {% endif %}
 
     <dl class="numeros ficha">
         <div>
@@ -59,7 +64,7 @@
 
     <!-- Os botões Editar e Excluir só devem aparecer para o autor do projeto -->
     <div class="acoes">
-        <a class="botao" href="#">Editar</a>
-        <a class="botao perigo" href="#">Excluir</a>
+        <a class="botao" href="{% url 'projetos:editar' pk=projeto.pk%}">Editar</a>
+        <a class="botao perigo" href="{% url 'projetos:excluir' pk=projeto.pk %}">Excluir</a>
     </div>
 {% endblock %}
